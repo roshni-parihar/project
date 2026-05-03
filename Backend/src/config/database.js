@@ -1,17 +1,18 @@
-const mongoose = require("mongoose")
+import mongoose from "mongoose";
 
 
 
-async function connectToDB() {
-
+const connectDB = async ()=>{
     try {
-        await mongoose.connect(process.env.MONGO_URI)
-
-        console.log("Connected to Database")
-    }
-    catch (err) {
-        console.log(err)
+        const conn = await mongoose.connect(process.env.MONGO_URI);
+        console.log("Mongodb Connected at", conn.connection.host);
+        console.log("Datatbase Name:", conn.connection.name);
+        
+        
+    } catch (error) {
+        console.log(error);
+        process.exit(1);
+        
     }
 }
-
-module.exports = connectToDB
+export default connectDB;
